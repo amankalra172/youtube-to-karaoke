@@ -1,0 +1,17 @@
+@import "tailwindcss";
+
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position:  200% center; }
+}
+
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    #4338ca 0%,
+    #818cf8 50%,
+    #4338ca 100%
+  );
+  background-size: 200% auto;
+  animation: shimmer 1.8s linear infinite;
+}

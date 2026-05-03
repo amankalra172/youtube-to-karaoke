@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: youtube-to-karaoke-api
+    runtime: docker
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    plan: starter
+    healthCheckPath: /api/health
+    envVars:
+      - key: ALLOWED_ORIGINS
+        sync: false          # set manually in Render dashboard after Vercel deploy
+      - key: DEMUCS_MODEL
+        value: htdemucs_ft
+    disk:
+      name: job-files
+      mountPath: /tmp
+      sizeGB: 5
